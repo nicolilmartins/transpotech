@@ -48,7 +48,17 @@ export function AutomationHotspots({ content }: { content: HotspotItems }) {
         const spot = { ...automationHotspots[i], ...item };
         const isOpen = openId === spot.id;
         const panelId = `${uid}-${spot.id}`;
-        const openRight = spot.side === "right";
+        // Abaixo de sm a ilustração tem ~335px e o card 160px: o lado vem da
+        // metade da ilustração em que o ponto está, não de `side`, para o card
+        // não sair da tela. Do sm em diante vale o `side` do .data.
+        const mobileRight = spot.x < 50;
+        const sidePosition =
+          spot.side === "right"
+            ? "sm:left-[calc(50%+20px)] sm:right-auto lg:left-[calc(50%+26px)]"
+            : "sm:right-[calc(50%+20px)] sm:left-auto lg:right-[calc(50%+26px)]";
+        const mobilePosition = mobileRight
+          ? "left-[calc(50%+20px)]"
+          : "right-[calc(50%+20px)]";
         return (
           <div
             key={spot.id}
@@ -82,11 +92,7 @@ export function AutomationHotspots({ content }: { content: HotspotItems }) {
               role="group"
               aria-label={spot.title}
               hidden={!isOpen}
-              className={`pointer-events-auto absolute top-1/2 w-[220px] -translate-y-1/2 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_16px_32px_-8px_rgba(0,0,0,0.24)] lg:w-[260px] ${
-                openRight
-                  ? "left-[calc(50%+20px)] lg:left-[calc(50%+26px)]"
-                  : "right-[calc(50%+20px)] lg:right-[calc(50%+26px)]"
-              }`}
+              className={`pointer-events-auto absolute top-1/2 w-[160px] -translate-y-1/2 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_16px_32px_-8px_rgba(0,0,0,0.24)] sm:w-[220px] lg:w-[260px] ${mobilePosition} ${sidePosition}`}
             >
               {/* Foto no topo do card, como no card da Dematic. */}
               <div className="relative aspect-video w-full bg-neutral-100">

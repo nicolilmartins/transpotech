@@ -19,7 +19,7 @@ export function PartnershipSection({
   hotspots: HotspotsContent;
 }) {
   return (
-    <Section className="relative flex flex-col">
+    <Section className="relative flex flex-col overflow-x-clip">
       <div className="relative flex flex-col gap-10 lg:min-h-[420px] lg:flex-row lg:items-start">
         {/* Ilustração — no desktop é absoluta e maior, sangrando pela direita e
             pelo topo (ultrapassa o padding da seção, conforme Figma 3508:4342).
